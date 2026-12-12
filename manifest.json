@@ -1,6 +1,6 @@
 {
-  "name": "اپ موکا",
-  "short_name": "اپ موکا",
+  "name": "Moka",
+  "short_name": "Moka",
   "start_url": "./index.html",
   "scope": ".",
   "display": "standalone",
