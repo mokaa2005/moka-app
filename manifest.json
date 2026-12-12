@@ -1,7 +1,7 @@
 {
   "name": "Moka",
   "short_name": "Moka",
-  "start_url": "./index.html",
+  "start_url": "./index.html?v=7",
   "scope": ".",
   "display": "standalone",
   "lang": "fa",
@@ -12,12 +12,14 @@
     {
       "src": "icon-cat-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-cat-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
