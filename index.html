@@ -330,8 +330,10 @@
   .kh-cal-title { text-align: center; font-family: "Amiri","Vazirmatn",serif; font-size: 19px; font-weight: 700; color: #fde68a; text-shadow: 0 0 16px rgba(251,191,36,.45); margin: 14px 0 8px; }
   .kh-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 380px; margin: 0 auto;
     align-items: stretch; justify-items: stretch; }
-  .kh-cal i, .kh-cal b { min-width: 0; overflow: hidden; display: grid; place-items: center; border-radius: 11px;
+  .kh-cal i, .kh-cal b { min-width: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    text-align: center; border-radius: 11px;
     font-style: normal; font-size: 12.5px; line-height: 1; margin: 0; padding: 0; }
+  .kh-cal .kh-day-num { display: block; flex: 0 0 auto; margin: 0; padding: 0; text-align: center; line-height: 1; }
   .kh-cal b { color: #e3c8f2; font-weight: 800; height: 24px; }
   .kh-cal i { height: clamp(40px, 11.5vw, 50px); color: #dcbdf0;
     background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.035));
@@ -557,7 +559,7 @@ try{
     <p class="status" id="syncStatus" role="status"></p>
   </section>
 
-  <p class="foot">همه‌چیز همین‌جاست؛ داده‌هات روی همین گوشی ذخیره می‌شه. · نسخه 9</p>
+  <p class="foot">همه‌چیز همین‌جاست؛ داده‌هات روی همین گوشی ذخیره می‌شه. · نسخه 10</p>
 </main>
 
 <!-- ================= SECTION ================= -->
@@ -1386,7 +1388,9 @@ try{
     while (khJalaliParts(cursor).month === month && guard++ < 40) {
       var iso = khIsoOf(cursor), n = counts[iso] || 0;
       var cell2 = document.createElement("i");
-      cell2.textContent = faNum(khJalaliParts(cursor).day);
+      var num = document.createElement("span"); num.className = "kh-day-num";
+      num.textContent = faNum(khJalaliParts(cursor).day);
+      cell2.appendChild(num);
       cell2.className = (n >= 3 ? "w3" : n === 2 ? "w2" : n === 1 ? "w1" : "") +
         (iso === todayIso ? " today" : "");
       cell2.title = khJalali(iso) + (n ? " · " + faNum(n) + " نوشته" : "");
