@@ -310,6 +310,7 @@
   .kh369-progress.complete { border-color: rgba(253,186,116,.65); box-shadow: 0 0 26px rgba(217,119,6,.30); }
   .kh369-progress.complete p { font-family: "Amiri", "Vazirmatn", serif; font-size: 20px; color: #fde68a; }
   .kh-entry .kh369-state { font-size: 12.5px; font-weight: 800; color: #fde68a; margin-top: 8px; }
+  .kh369-saved { margin: 0 0 10px; font-size: 13px; font-weight: 700; line-height: 2; color: #fde68a; overflow-wrap: anywhere; }
   .kh-empty { text-align: center; color: #c4a8dd; font-size: 13.5px; line-height: 2.1; padding: 26px 14px;
     border: 1.5px dashed rgba(253,164,175,.35); border-radius: 24px; }
 
@@ -559,7 +560,7 @@ try{
     <p class="status" id="syncStatus" role="status"></p>
   </section>
 
-  <p class="foot">همه‌چیز همین‌جاست؛ داده‌هات روی همین گوشی ذخیره می‌شه. · نسخه 12</p>
+  <p class="foot">همه‌چیز همین‌جاست؛ داده‌هات روی همین گوشی ذخیره می‌شه.</p>
 </main>
 
 <!-- ================= SECTION ================= -->
@@ -680,7 +681,7 @@ try{
         <button type="button" class="kh-back" id="kh369Back">→ خلوت</button>
         <div class="kh-sub-head">
           <h3>۳۶۹</h3>
-          <p>چیزی که می‌خوای بشه رو بنویس؛<br />صبح ۳ بار، ظهر ۶ بار، شب ۹ بار.</p>
+          <p>هر بار خواسته‌ات رو خودت بنویس و ثبت بزن؛ کادر پاک می‌شه تا دوباره بنویسی.<br />صبح ۳ بار، ظهر ۶ بار، شب ۹ بار.</p>
         </div>
         <div class="kh-form">
           <label for="kh369Date">تاریخ</label>
@@ -689,7 +690,8 @@ try{
             <span class="kh-jalali" id="kh369Jalali"></span>
           </div>
           <label for="kh369Wish">خواسته‌ات</label>
-          <textarea id="kh369Wish" style="min-height:88px" placeholder="چیزی که می‌خوام بشه…"></textarea>
+          <p class="kh369-saved" id="kh369SavedWish" hidden></p>
+          <textarea id="kh369Wish" style="min-height:88px" placeholder="خواسته‌ات رو همین‌جا بنویس…"></textarea>
           <div class="kh-form-actions">
             <button type="button" class="kh-save" id="kh369SaveWish">ثبت خواسته</button>
           </div>
@@ -1901,8 +1903,13 @@ try{
     var date = kh369Date();
     document.getElementById("kh369Jalali").textContent = khJalali(date);
     var rec = kh369ForDate(date);
-    var wishEl = document.getElementById("kh369Wish");
-    if (document.activeElement !== wishEl) wishEl.value = rec ? rec.wish : "";
+    /* The typing box is never refilled from the saved wish: he writes it
+       himself every time, and it is cleared after each ثبت / نوشتم. */
+    var savedEl = document.getElementById("kh369SavedWish");
+    if (savedEl) {
+      savedEl.hidden = !(rec && rec.wish);
+      savedEl.textContent = rec && rec.wish ? "خواسته‌ات: " + rec.wish : "";
+    }
     var host = document.getElementById("kh369Counters");
     host.innerHTML = "";
     var total = 0;
@@ -1923,16 +1930,22 @@ try{
       tap.textContent = count >= part.target ? "تمام شد" : "نوشتم";
       tap.disabled = count >= part.target;
       tap.addEventListener("click", function () {
-        if (!document.getElementById("kh369Wish").value.trim() && !(rec && rec.wish)) {
-          toast("اول خواسته‌ات رو بنویس و ثبت کن"); return;
+        var wishEl = document.getElementById("kh369Wish");
+        var typed = wishEl.value.trim();
+        if (!typed) {
+          toast("اول خواسته رو خودت بنویس، بعد نوشتم رو بزن");
+          wishEl.focus(); return;
         }
         kh369Update(date, function (r) {
-          if (!r.wish) r.wish = document.getElementById("kh369Wish").value.trim();
+          r.wish = typed;
           r[part.id] = Math.min((r[part.id] || 0) + 1, part.target);
         });
+        wishEl.value = "";
         var after = kh369ForDate(date);
         if (kh369Done(after)) toast("امروز کامل شد؛ به امید برآورده شدنش");
+        else toast("ثبت شد — " + part.label + " " + faDigits(after[part.id] || 0) + " از " + faDigits(part.target) + "؛ دوباره بنویس");
         renderKh369(); renderKhalvatHome();
+        wishEl.focus();
       });
       var undo = document.createElement("button"); undo.type = "button"; undo.className = "kh369-undo";
       undo.textContent = "یکی کم کن";
@@ -2005,6 +2018,7 @@ try{
     document.getElementById("khSub").hidden = true;
     document.getElementById("kh369").hidden = false;
     document.getElementById("kh369Date").value = khTodayIso();
+    document.getElementById("kh369Wish").value = "";
     renderKh369();
     khalvatView.scrollTop = 0;
   });
@@ -2014,13 +2028,33 @@ try{
     renderKhalvatHome();
     khalvatView.scrollTop = 0;
   });
-  document.getElementById("kh369Date").addEventListener("change", renderKh369);
+  document.getElementById("kh369Date").addEventListener("change", function () {
+    document.getElementById("kh369Wish").value = "";
+    renderKh369();
+  });
   document.getElementById("kh369SaveWish").addEventListener("click", function () {
-    var wish = document.getElementById("kh369Wish").value.trim();
-    if (!wish) { toast("اول خواسته‌ات رو بنویس"); return; }
-    kh369Update(kh369Date(), function (r) { r.wish = wish; });
-    toast("خواسته ثبت شد");
+    var wishEl = document.getElementById("kh369Wish");
+    var wish = wishEl.value.trim();
+    if (!wish) { toast("اول خواسته‌ات رو بنویس"); wishEl.focus(); return; }
+    var date = kh369Date();
+    var before = kh369ForDate(date);
+    /* Each ثبت is one writing: it counts toward the first part that is
+       not full yet (صبح, then ظهر, then شب). */
+    var part = null;
+    KH369_PARTS.forEach(function (p) {
+      if (!part && (!before || (before[p.id] || 0) < p.target)) part = p;
+    });
+    kh369Update(date, function (r) {
+      r.wish = wish;
+      if (part) r[part.id] = Math.min((r[part.id] || 0) + 1, part.target);
+    });
+    wishEl.value = "";
+    var after = kh369ForDate(date);
+    if (kh369Done(after)) toast("امروز کامل شد؛ به امید برآورده شدنش");
+    else if (part) toast("ثبت شد — " + part.label + " " + faDigits(after[part.id] || 0) + " از " + faDigits(part.target) + "؛ دوباره بنویس");
+    else toast("خواسته ثبت شد");
     renderKh369(); renderKhalvatHome();
+    wishEl.focus();
   });
   document.getElementById("kh369Copy").addEventListener("click", function () {
     var items = kh369Load().filter(function (e) { return e.wish; })
