@@ -746,12 +746,6 @@
   .wl-hero .total { font-size: clamp(28px, 8.5vw, 40px); font-weight: 900; line-height: 1.4; overflow-wrap: anywhere; }
   .wl-hero .total small { font-size: 15px; font-weight: 700; color: #cfc6f2; }
   .wl-hero .sub { font-size: 12.5px; color: #cfc6f2; line-height: 1.9; }
-  .wl-hero .fin-track { margin: 14px 0 14px; }
-  .wl-hero .fin-fill { background: linear-gradient(90deg,#b45309,#f59e0b,#fbbf24); }
-  .wl-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .wl-stat { background: rgba(255,255,255,.06); border: 1px solid rgba(251,191,36,.25); border-radius: 16px; padding: 10px 12px; min-width: 0; }
-  .wl-stat .k { font-size: 11.5px; color: #b9aee0; font-weight: 700; line-height: 1.8; }
-  .wl-stat .v { font-size: 15px; font-weight: 900; margin-top: 2px; overflow-wrap: anywhere; line-height: 1.7; }
   .wl-item { background: rgba(255,255,255,.04); border: 1px solid rgba(251,191,36,.30); border-radius: 20px; padding: 15px; margin-bottom: 12px; min-width: 0; }
   .wl-item.bought { border-color: rgba(74,222,128,.55); background: rgba(6,78,59,.20); }
   .wl-top { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
@@ -767,33 +761,12 @@
   .wl-item.bought .wl-name { text-decoration: line-through; text-decoration-thickness: 2px; color: #bbf7d0; }
   .wl-badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
   .wl-badge { font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 2px 9px; line-height: 1.8; }
-  .wl-badge.prio { color: #fde68a; background: rgba(245,158,11,.16); border: 1px solid rgba(245,158,11,.5); }
-  .wl-badge.ready { color: #6ee7b7; background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.5); }
   .wl-badge.done { color: #052e16; background: linear-gradient(135deg,#4ade80,#22c55e); border: 1px solid transparent; }
-  .wl-price { margin-inline-start: auto; text-align: left; flex: 0 0 auto; }
-  .wl-price .amt { font-size: 15.5px; font-weight: 900; direction: ltr; }
-  .wl-price .pct { font-size: 12px; font-weight: 800; color: #fcd34d; margin-top: 2px; }
-  .wl-item.bought .wl-price .pct { color: #6ee7b7; }
-  .wl-item .fin-track { margin: 12px 0 8px; }
-  .wl-item .fin-fill { background: linear-gradient(90deg,#b45309,#f59e0b,#fbbf24); }
-  .wl-item.bought .fin-fill { background: linear-gradient(90deg,#047857,#22c55e); }
-  .wl-meta { font-size: 12.5px; color: #cfc6f2; font-weight: 700; line-height: 1.9; overflow-wrap: anywhere; }
+  .wl-meta { margin-top: 8px; font-size: 12.5px; color: #cfc6f2; font-weight: 700; line-height: 1.9; overflow-wrap: anywhere; }
   .wl-meta b { color: #f4f1ff; }
-  .wl-note { font-size: 12.5px; color: #b9aee0; line-height: 1.9; margin-top: 3px; overflow-wrap: anywhere; }
-  .wl-note a { color: #fcd34d; font-weight: 800; }
-  .wl-save-row { display: flex; gap: 8px; margin-top: 12px; }
-  .wl-save-row input { flex: 1; min-width: 0; min-height: 46px; border-radius: 14px; padding: 10px 13px;
-    border: 1px solid rgba(251,191,36,.4); background: #07061c; color: #f4f1ff;
-    font-family: inherit; font-size: 14.5px; direction: ltr; text-align: left; font-weight: 800; }
-  .wl-save-row input::placeholder { color: #8f83bd; direction: rtl; text-align: right; font-weight: 700; }
-  .wl-save-row input:focus { outline: 2px solid rgba(251,191,36,.6); outline-offset: 1px; }
-  .wl-add-btn { flex: 0 0 auto; border: 0; border-radius: 14px; padding: 10px 16px; min-height: 46px;
-    font-family: inherit; font-size: 13.5px; font-weight: 900; color: #fff; cursor: pointer;
-    background: linear-gradient(135deg,#b45309,#f59e0b); box-shadow: 0 6px 16px rgba(0,0,20,.45); }
-  .wl-add-btn:active { transform: scale(.97); }
   .wl-ops { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
   .wl-ops .fin-mini.danger { border-color: rgba(225,29,72,.6); background: rgba(225,29,72,.22); color: #fda4af; }
-  @media (prefers-reduced-motion: reduce) { .wl-tick, .wl-add-btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .wl-tick { transition: none; } }
   /* ---------- global search ---------- */
   .home-search {
     width: 100%; display: flex; align-items: center; gap: 10px; text-align: right;
@@ -1152,7 +1125,7 @@ __restoreSession("moka-restore-wp-20261217","swp20261217","2026-12-17","wp","{\"
 
     <a class="tile t-wishlist" href="#wishlist" data-open="wishlist">
       <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 17h22l-1.6 23a3 3 0 0 1-3 2.7H17.6a3 3 0 0 1-3-2.7z"/><path d="M18 21v-4a6 6 0 0 1 12 0v4"/><path d="M19.5 31l3.2 3.2L29 27.8"/></svg></span>
-      <span><h2>هدف‌های خرید</h2><p>چیزایی که می‌خوای بخری؛ براشون کنار بذار، خریدی تیک بزن ✓</p></span>
+      <span><h2>هدف‌های خرید</h2><p>چیزایی که می‌خوای بعداً بخری؛ فقط اسمش رو بنویس، خریدی تیک بزن ✓</p></span>
     </a>
 
     <a class="tile t-roadmap" href="#roadmap" data-open="roadmap">
@@ -1922,47 +1895,17 @@ __restoreSession("moka-restore-wp-20261217","swp20261217","2026-12-17","wp","{\"
     <div class="wl-wrap">
       <section class="wl-hero" aria-label="خلاصه هدف‌های خرید">
         <div class="lbl">هدف‌های خرید موکا 🎯</div>
-        <div class="total" id="wlHeroTotal">0 <small>تومان مونده</small></div>
-        <div class="sub" id="wlHeroSub">اولین چیزی که می‌خوای بخری رو پایین اضافه کن.</div>
-        <div class="fin-track" aria-hidden="true"><div class="fin-fill" id="wlHeroFill" style="width:0%"></div></div>
-        <div class="wl-stats">
-          <div class="wl-stat"><div class="k">جمع هدف‌های مونده</div><div class="v" id="wlStatTotal">0 تومان</div></div>
-          <div class="wl-stat"><div class="k">کنار گذاشتی</div><div class="v" id="wlStatSaved">0 تومان</div></div>
-          <div class="wl-stat"><div class="k">خریده‌شده</div><div class="v" id="wlStatBought">0 از 0</div></div>
-        </div>
+        <div class="total" id="wlHeroTotal">هنوز هدفی نداری</div>
+        <div class="sub" id="wlHeroSub">چیزایی که می‌خوای بعداً بخری رو پایین بنویس تا یادت بمونه.</div>
       </section>
 
       <section class="fin-card" id="wlFormCard">
         <h3 id="wlFormTitle">یه هدف خرید اضافه کن</h3>
-        <p class="sub">اسمش رو بنویس، قیمت حدودی و چقدرش رو کنار گذاشتی؛ خریدیش، تیک کنارش رو بزن ✓</p>
+        <p class="sub">فقط اسمش رو بنویس تا یادت بمونه؛ خریدیش، تیک کنارش رو بزن ✓</p>
         <form id="wlForm">
           <div class="fin-field">
-            <label for="wlName">چی می‌خوای بخری؟</label>
+            <label for="wlName">چی می‌خوای بعداً بخری؟</label>
             <input id="wlName" type="text" placeholder="مثلاً: هدفون، کتونی، مانیتور…" autocomplete="off" maxlength="120" />
-          </div>
-          <div class="fin-two">
-            <div class="fin-field">
-              <label for="wlPrice">قیمت حدودی (تومان)</label>
-              <div class="fin-amount"><input id="wlPrice" type="text" inputmode="numeric" placeholder="0" autocomplete="off" /><span>تومان</span></div>
-            </div>
-            <div class="fin-field">
-              <label for="wlSaved">تا الان چقدر کنار گذاشتی؟</label>
-              <div class="fin-amount"><input id="wlSaved" type="text" inputmode="numeric" placeholder="0" autocomplete="off" /><span>تومان</span></div>
-            </div>
-          </div>
-          <div class="fin-two">
-            <div class="fin-field">
-              <label for="wlPriority">اولویت</label>
-              <select id="wlPriority">
-                <option value="high">بالا — اول این</option>
-                <option value="medium" selected>متوسط</option>
-                <option value="low">پایین — عجله‌ای نیست</option>
-              </select>
-            </div>
-            <div class="fin-field">
-              <label for="wlNote">یادداشت یا لینک خرید (اختیاری)</label>
-              <input id="wlNote" type="text" placeholder="مثلاً: رنگ مشکی، یا لینک فروشگاه…" autocomplete="off" maxlength="300" />
-            </div>
           </div>
           <button class="fin-btn" type="submit" id="wlSubmit">اضافه کن به هدف‌ها 🎯</button>
           <button class="fin-btn ghost" type="button" id="wlCancelEdit" style="display:none;margin-top:9px">لغو ویرایش</button>
@@ -7655,8 +7598,9 @@ if ("serviceWorker" in navigator) {
 
 <script>
 /* ---------- هدف‌های خرید (wishlist goals) ----------
-   Things Moka wants to buy, goal-style: price + money set aside +
-   progress bar, and a big tick when bought. Stored in localStorage
+   Things Moka wants to buy later, so he remembers them: name only,
+   no price or any other field, and a big tick when bought.
+   Stored in localStorage
    under moka-wishlist-v1 and synced with the rest of the app (section
    "b" in the sync script below; deletes are tombstones so a removed
    goal never resurrects from the other device). */
@@ -7667,11 +7611,6 @@ if ("serviceWorker" in navigator) {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-  function toEnDigits(s) { return String(s).replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
-    .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }); }
-  function parseAmt(s) { var n = parseInt(toEnDigits(String(s || "")).replace(/[^0-9]/g, ""), 10); return isNaN(n) ? 0 : n; }
-  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
-  function fmtT(n) { return fmt(n) + " تومان"; }
   var toastTimer = null;
   function toast(msg) {
     var el = $("toast"); if (!el) return;
@@ -7695,10 +7634,6 @@ if ("serviceWorker" in navigator) {
     return {
       id: String(x.id),
       name: String(x.name),
-      price: Math.max(0, Math.round(+x.price || 0)),
-      saved: Math.max(0, Math.round(+x.saved || 0)),
-      priority: (x.priority === "high" || x.priority === "low") ? x.priority : "medium",
-      note: String(x.note || ""),
       bought: !!x.bought,
       boughtAt: x.boughtAt ? +x.boughtAt : null,
       deleted: !!x.deleted,
@@ -7731,27 +7666,18 @@ if ("serviceWorker" in navigator) {
     var all = live();
     var open = all.filter(function (x) { return !x.bought; });
     var bought = all.filter(function (x) { return x.bought; });
-    var total = 0, savedSum = 0;
-    open.forEach(function (x) {
-      if (x.price > 0) { total += x.price; savedSum += Math.min(x.saved, x.price); }
-    });
-    var remaining = Math.max(0, total - savedSum);
-    var pct = total > 0 ? Math.round(savedSum / total * 100) : (all.length && !open.length ? 100 : 0);
     if (!all.length) {
-      $("wlHeroTotal").innerHTML = "0 <small>تومان مونده</small>";
-      $("wlHeroSub").textContent = "اولین چیزی که می‌خوای بخری رو پایین اضافه کن.";
+      $("wlHeroTotal").textContent = "هنوز هدفی نداری";
+      $("wlHeroSub").textContent = "چیزایی که می‌خوای بعداً بخری رو پایین بنویس تا یادت بمونه.";
     } else if (!open.length) {
-      $("wlHeroTotal").innerHTML = "همه رو خریدی 🎉";
+      $("wlHeroTotal").textContent = "همه رو خریدی 🎉";
       $("wlHeroSub").textContent = bought.length + " تا هدف خرید رو تیک زدی؛ آفرین موکا ✓";
     } else {
-      $("wlHeroTotal").innerHTML = fmt(remaining) + " <small>تومان مونده</small>";
-      $("wlHeroSub").textContent = open.length + " تا هدف مونده · از " + fmtT(total) +
-        " جمع قیمتشون، " + fmtT(savedSum) + " کنار گذاشتی (" + pct + "٪)";
+      $("wlHeroTotal").innerHTML = open.length + " <small>تا هدف مونده</small>";
+      $("wlHeroSub").textContent = bought.length
+        ? bought.length + " تا رو هم خریدی و تیک زدی ✓"
+        : "خریدی؟ دایره کنارش رو بزن تا تیک بخوره ✓";
     }
-    $("wlHeroFill").style.width = pct + "%";
-    $("wlStatTotal").textContent = fmtT(total);
-    $("wlStatSaved").textContent = fmtT(savedSum);
-    $("wlStatBought").textContent = bought.length + " از " + all.length;
     var counts = { all: all.length, open: open.length, bought: bought.length };
     var labels = { all: "همه", open: "مونده‌ها", bought: "خریده‌شده‌ها ✓" };
     $("wlChips").querySelectorAll("button[data-filter]").forEach(function (b) {
@@ -7762,40 +7688,10 @@ if ("serviceWorker" in navigator) {
   }
 
   function itemHtml(x) {
-    var pct = x.price > 0 ? Math.min(100, Math.round(x.saved / x.price * 100)) : 0;
-    var ready = !x.bought && x.price > 0 && x.saved >= x.price;
-    var badges = "";
-    if (x.bought) badges += '<span class="wl-badge done">خریدم ✓</span>';
-    else if (ready) badges += '<span class="wl-badge ready">پولش جوره ✓</span>';
-    if (!x.bought && x.priority === "high") badges += '<span class="wl-badge prio">اولویت بالا</span>';
-    var meta;
-    if (x.bought) {
-      meta = "خریده‌شده" + (x.boughtAt ? " در " + jalaliDate(x.boughtAt) : "") +
-        (x.price > 0 ? " · " + fmtT(x.price) : "");
-    } else if (x.price > 0 && ready) {
-      meta = "پولش جوره؛ هر وقت خواستی بخرش و تیکش رو بزن ✓";
-    } else if (x.price > 0) {
-      meta = "کنار گذاشتی: <b>" + fmtT(x.saved) + "</b> · مونده: <b>" + fmtT(x.price - x.saved) + "</b>";
-    } else if (x.saved > 0) {
-      meta = "کنار گذاشتی: <b>" + fmtT(x.saved) + "</b> · قیمتش رو هنوز ننوشتی";
-    } else {
-      meta = "قیمتش رو هنوز ننوشتی؛ ویرایشش کن و قیمت بذار تا پیشرفتت رو ببینی";
-    }
-    var note = "";
-    if (x.note) {
-      if (/^https?:\/\/\S+$/.test(x.note.trim()))
-        note = '<div class="wl-note"><a href="' + esc(x.note.trim()) + '" target="_blank" rel="noopener">باز کردن لینک خرید ↗</a></div>';
-      else
-        note = '<div class="wl-note">' + esc(x.note) + "</div>";
-    }
-    var bar = x.price > 0
-      ? '<div class="fin-track" aria-hidden="true"><div class="fin-fill" style="width:' + (x.bought ? 100 : pct) + '%"></div></div>'
+    var badges = x.bought ? '<span class="wl-badge done">خریدم ✓</span>' : "";
+    var meta = x.bought
+      ? '<div class="wl-meta">خریده‌شده' + (x.boughtAt ? " در " + jalaliDate(x.boughtAt) : "") + "</div>"
       : "";
-    var saveRow = x.bought ? "" :
-      '<div class="wl-save-row">' +
-        '<input class="wl-add-input" data-id="' + esc(x.id) + '" type="text" inputmode="numeric" placeholder="چقدر کنار گذاشتی؟" aria-label="مبلغ کنارگذاشته برای ' + esc(x.name) + '" autocomplete="off" />' +
-        '<button type="button" class="wl-add-btn" data-act="addsave" data-id="' + esc(x.id) + '">+ کنار گذاشتم</button>' +
-      "</div>";
     var armed = armedDeleteId === x.id;
     return '<article class="wl-item' + (x.bought ? " bought" : "") + '">' +
       '<div class="wl-top">' +
@@ -7806,12 +7702,8 @@ if ("serviceWorker" in navigator) {
           '<div class="wl-name">' + esc(x.name) + "</div>" +
           (badges ? '<div class="wl-badges">' + badges + "</div>" : "") +
         "</div>" +
-        '<div class="wl-price"><div class="amt">' + (x.price > 0 ? fmt(x.price) : "—") + "</div>" +
-          (x.price > 0 ? '<div class="pct">' + (x.bought ? 100 : pct) + "٪</div>" : "") +
-        "</div>" +
       "</div>" +
-      bar +
-      '<div class="wl-meta">' + meta + "</div>" + note + saveRow +
+      meta +
       '<div class="wl-ops">' +
         '<button type="button" class="fin-mini" data-act="tick" data-id="' + esc(x.id) + '">' + (x.bought ? "برگردون به هدف‌ها" : "خریدم ✓") + "</button>" +
         '<button type="button" class="fin-mini" data-act="edit" data-id="' + esc(x.id) + '">ویرایش</button>' +
@@ -7822,18 +7714,16 @@ if ("serviceWorker" in navigator) {
 
   function render() {
     renderHero();
-    var rank = { high: 0, medium: 1, low: 2 };
     var all = live().slice().sort(function (a, b) {
       if (a.bought !== b.bought) return a.bought ? 1 : -1;
       if (a.bought) return (b.boughtAt || 0) - (a.boughtAt || 0);
-      if (rank[a.priority] !== rank[b.priority]) return rank[a.priority] - rank[b.priority];
       return a.createdAt - b.createdAt;
     });
     var shown = all.filter(function (x) {
       return filter === "all" || (filter === "bought") === x.bought;
     });
     var empty = {
-      all: "هنوز چیزی اینجا نیست موکا 🎯<br />اولین چیزی که می‌خوای بخری رو بالا اضافه کن.",
+      all: "هنوز چیزی اینجا نیست موکا 🎯<br />اولین چیزی که می‌خوای بعداً بخری رو بالا اضافه کن.",
       open: "هدفی نمونده؛ همه رو خریدی 🎉<br />هدف بعدی رو بالا اضافه کن.",
       bought: "هنوز چیزی رو تیک نزدی.<br />خریدی؟ دایره کنارش رو بزن تا اینجا بیاد ✓"
     };
@@ -7845,39 +7735,24 @@ if ("serviceWorker" in navigator) {
   function resetForm() {
     editingId = null;
     $("wlForm").reset();
-    $("wlPriority").value = "medium";
     $("wlFormTitle").textContent = "یه هدف خرید اضافه کن";
     $("wlSubmit").textContent = "اضافه کن به هدف‌ها 🎯";
     $("wlCancelEdit").style.display = "none";
   }
 
-  function formatAmountInput(input) {
-    var n = parseAmt(input.value);
-    input.value = n > 0 ? fmt(n) : "";
-  }
-  ["wlPrice", "wlSaved"].forEach(function (id) {
-    $(id).addEventListener("input", function () { formatAmountInput($(id)); });
-  });
-
   $("wlForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var name = $("wlName").value.trim();
     if (!name) { toast("اول اسم چیزی که می‌خوای بخری رو بنویس."); $("wlName").focus(); return; }
-    var price = parseAmt($("wlPrice").value);
-    var saved = parseAmt($("wlSaved").value);
-    var priority = $("wlPriority").value;
-    var note = $("wlNote").value.trim();
     if (editingId) {
       var x = byId(editingId);
       if (x && !x.deleted) {
-        x.name = name; x.price = price; x.saved = saved;
-        x.priority = priority; x.note = note; touch(x);
+        x.name = name; touch(x);
         if (save()) toast("«" + name + "» ویرایش شد ✓");
       }
     } else {
       items.push(normalize({
-        id: uid(), name: name, price: price, saved: saved,
-        priority: priority, note: note, bought: false,
+        id: uid(), name: name, bought: false,
         createdAt: Date.now(), updatedAt: Date.now()
       }));
       if (save()) toast("«" + name + "» به هدف‌های خرید اضافه شد 🎯");
@@ -7896,22 +7771,6 @@ if ("serviceWorker" in navigator) {
     render();
   });
 
-  function addSaved(id) {
-    var x = byId(id); if (!x || x.deleted || x.bought) return;
-    var input = $("wlList").querySelector('.wl-add-input[data-id="' + id + '"]');
-    var amt = input ? parseAmt(input.value) : 0;
-    if (amt <= 0) { toast("مبلغی که کنار گذاشتی رو بنویس."); if (input) input.focus(); return; }
-    var wasReady = x.price > 0 && x.saved >= x.price;
-    x.saved += amt; touch(x);
-    if (save()) {
-      if (!wasReady && x.price > 0 && x.saved >= x.price)
-        toast("پول «" + x.name + "» جور شد 🎉 آماده خریده!");
-      else
-        toast(fmtT(amt) + " برای «" + x.name + "» کنار گذاشتی ✓");
-    }
-    render();
-  }
-
   $("wlList").addEventListener("click", function (ev) {
     var b = ev.target.closest ? ev.target.closest("button[data-act]") : null;
     if (!b) return;
@@ -7920,21 +7779,14 @@ if ("serviceWorker" in navigator) {
     if (act === "tick") {
       x.bought = !x.bought;
       x.boughtAt = x.bought ? Date.now() : null;
-      if (x.bought && x.price > 0 && x.saved < x.price) x.saved = x.price;
       touch(x);
       if (save()) toast(x.bought
         ? "مبارکه موکا 🎉 «" + x.name + "» رو خریدی ✓"
         : "«" + x.name + "» برگشت به هدف‌ها");
       render();
-    } else if (act === "addsave") {
-      addSaved(id);
     } else if (act === "edit") {
       editingId = id;
       $("wlName").value = x.name;
-      $("wlPrice").value = x.price > 0 ? fmt(x.price) : "";
-      $("wlSaved").value = x.saved > 0 ? fmt(x.saved) : "";
-      $("wlPriority").value = x.priority;
-      $("wlNote").value = x.note;
       $("wlFormTitle").textContent = "ویرایش «" + x.name + "»";
       $("wlSubmit").textContent = "ذخیره ویرایش ✓";
       $("wlCancelEdit").style.display = "block";
@@ -7953,16 +7805,6 @@ if ("serviceWorker" in navigator) {
       if (editingId === id) resetForm();
       if (save()) toast("«" + x.name + "» از هدف‌های خرید حذف شد");
       render();
-    }
-  });
-  $("wlList").addEventListener("input", function (ev) {
-    if (ev.target.classList && ev.target.classList.contains("wl-add-input"))
-      formatAmountInput(ev.target);
-  });
-  $("wlList").addEventListener("keydown", function (ev) {
-    if (ev.key === "Enter" && ev.target.classList && ev.target.classList.contains("wl-add-input")) {
-      ev.preventDefault();
-      addSaved(ev.target.getAttribute("data-id"));
     }
   });
   window.addEventListener("storage", function (e) {
